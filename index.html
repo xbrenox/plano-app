@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plano alimentar · Consulta rápida</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FBF5EE">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plano">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="format-detection" content="telephone=no">
+<style>body{padding-bottom:env(safe-area-inset-bottom)}</style>
+
+
+<style>
+:root{--creme:#FBF5EE;--surface:#fff;--rosa:#F3DCD2;--rosa-2:#E9C4B5;--terra:#C65D3B;--terra-esc:#A94A2B;--salvia:#7A8F78;--salvia-soft:#E6ECE4;--tinta:#3A2E2A;--suave:#7A6A60;--linha:#E8DACD;--linha-soft:#F1E8DE;
+--f-display:Georgia,"Iowan Old Style","Palatino Linotype",serif;--f-body:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;--f-mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--tinta);font:400 15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+.in{max-width:900px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
+.mast{padding-top:env(safe-area-inset-top)}
+.mast .in{padding-block:26px 8px}
+.mast h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 4px;color:var(--terra-esc)}
+.mast p{margin:0;font-size:14px;color:var(--suave)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--linha)}
+.tabs .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;font-size:14px;font-weight:500;color:var(--suave);padding:12px 10px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--terra-esc);border-bottom-color:var(--terra)}
+.tabs button:focus-visible{outline:2px solid var(--terra);outline-offset:-2px}
+main .in{padding-block:22px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+section,.menu,.card{min-width:0}
+.sh{margin-bottom:12px}
+.sh h2{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0;color:var(--terra-esc)}
+.sh p{margin:2px 0 0;color:var(--suave);font-size:13.5px}
+.ruler{display:flex;gap:10px}
+.ruler div{flex:1;background:var(--surface);border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+.ruler .l{display:block;font-size:12px;color:var(--suave)}
+.ruler .v{font-family:var(--f-display);font-size:28px;line-height:1.1;color:var(--terra-esc)}
+.meals{display:flex;gap:8px;flex-wrap:wrap}
+.meals button{font:inherit;font-size:14px;cursor:pointer;padding:8px 13px;border:1px solid var(--linha);border-radius:999px;background:var(--surface);color:var(--tinta)}
+.meals button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.meals small{opacity:.7;margin-left:5px;font-size:12px}
+.grp{background:var(--surface);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.grp header{padding:12px 16px;background:var(--rosa);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.grp h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:19px;color:var(--terra-esc)}
+.grp header span{font-size:13px;color:var(--suave)}
+.it{padding:12px 16px;border-top:1px solid var(--linha-soft)}.it:first-of-type{border-top:0}
+.it .r{font-size:12.5px;color:var(--suave);margin-bottom:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{font:inherit;text-align:left;cursor:pointer;padding:8px 12px;border:1px solid var(--linha);border-radius:10px;background:var(--surface);color:var(--tinta);line-height:1.3}
+.opt small{display:block;color:var(--suave);font-size:12.5px}
+.opt[aria-pressed=true]{background:var(--salvia-soft);border-color:var(--salvia);color:#41533F}.opt[aria-pressed=true] small{color:#5B6E59}
+.fix{color:var(--tinta)}.fix small{color:var(--suave);margin-left:6px}
+.warn{font-size:12.5px;color:var(--terra-esc);background:var(--rosa);border-radius:8px;padding:3px 9px;display:inline-block}
+.plate{background:var(--salvia-soft);border-radius:14px;padding:14px 18px;color:#41533F}
+.plate h3{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:18px}
+.plate ul{margin:0;padding-left:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{font:inherit;font-size:14px;color:var(--tinta);background:var(--surface);border:1px solid var(--linha);border-radius:10px;padding:9px 12px;min-width:0}
+.tools input{flex:1 1 220px}
+.count{margin-left:auto;color:var(--suave);font-size:13.5px;align-self:center}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--linha);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;font-weight:600;color:var(--suave);background:var(--rosa);text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-top:1px solid var(--linha-soft);vertical-align:top}
+td.m{white-space:nowrap}td.mono{font-size:12.5px;color:var(--suave)}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.notes li{padding-left:16px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--terra);border-radius:50%}
+footer{color:var(--suave);font-size:13px}footer .in{padding-block:8px 28px}
+
+.nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding-bottom:2px}
+.nav a{flex:none;text-decoration:none;color:#fff;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--c)}
+.menu{display:grid;gap:22px}
+.card{--c:#C65D3B;--t:#FBEFE9;background:var(--surface);border:2px solid var(--c);border-radius:18px;overflow:hidden;scroll-margin-top:60px}
+.card>header{background:var(--c);color:#fff;padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card>header h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:24px;letter-spacing:.01em}
+.card>header span{font-size:13px;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:999px}
+.card .body{padding:6px 18px 16px;background:linear-gradient(var(--t),var(--t)) top/100% 0 no-repeat}
+.card .grp2{padding:12px 0;border-bottom:1px dashed var(--c)}
+.card .grp2:last-of-type{border-bottom:0}
+.card .r{font-family:var(--f-display);font-style:italic;font-size:15px;color:var(--c);margin-bottom:7px}
+.card .opt{border-color:var(--c);background:var(--surface)}
+.card .opt[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.card .opt[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.card .line{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.card .line b{font-weight:500}
+.card .line i{flex:1;border-bottom:2px dotted var(--c);opacity:.45;transform:translateY(-3px)}
+.card .line small{color:var(--suave);white-space:nowrap}
+.card .warn{margin:4px 0 0;background:var(--t);color:var(--c)}
+.cplate{background:#DCEBD6;border-top:2px solid #6F9A68;color:#2F4A2A;padding:14px 18px 16px}
+.cplate h3{font-family:var(--f-display);font-weight:400;font-size:18px;margin:0 0 6px;color:#3C6B35}
+.cplate ul{margin:0;padding:0;list-style:none}
+.cplate li{padding:3px 0 3px 22px;position:relative}
+.cplate li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50%;background:#6F9A68}
+.pill{display:inline-block;color:#fff;background:var(--c);font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.psec{margin-bottom:30px;scroll-margin-top:60px}
+.psec>h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 16px;border-radius:12px;background:var(--c);color:#fff;font-family:var(--f-display);font-weight:400;font-size:22px}
+.psec>h3 span{font-family:var(--f-body);font-size:13px;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:999px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.frame{position:relative;background:var(--t);border:3px solid var(--c);border-radius:16px;padding:22px 16px 14px;outline:2px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:3px;margin:4px}
+.frame .n{position:absolute;top:-14px;left:14px;background:var(--c);color:#fff;font-family:var(--f-display);font-size:15px;padding:2px 12px;border-radius:999px}
+.frame ul{list-style:none;margin:0;padding:0}
+.frame li{padding:4px 0 4px 18px;position:relative;line-height:1.35;border-bottom:1px dotted color-mix(in srgb,var(--c) 45%,transparent)}
+.frame li:last-child{border-bottom:0}
+.frame li::before{content:"";position:absolute;left:2px;top:.8em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.frame li small{display:block;color:var(--suave);font-size:12.5px}
+.frame li.v b{font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:520px){.ruler .v{font-size:24px}}
+
+/* ===== iPhone / telas estreitas ===== */
+.pill,.meals small,.card>header span,.psec>h3 span{font-size:14px}
+.pill{padding:3px 11px}
+html{-webkit-text-size-adjust:100%}
+body{font-size:16px;line-height:1.5}
+.sh p{font-size:14.5px}
+.opt small,.frame li small,.it .r,.fix small,.warn{font-size:13.5px}
+.grp header span,.card>header span,.psec>h3 span,.count{font-size:14px}
+.ruler .l{font-size:13.5px}
+.opt{min-height:44px}
+th{font-size:13.5px}td{font-size:15px}
+.card .line{flex-wrap:wrap;row-gap:0}
+.card .line small{white-space:normal}
+.psec>h3,.card>header,.grp header{flex-wrap:wrap}
+@media(max-width:600px){
+ .in{padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .mast .in{padding-block:20px 6px}
+ .mast h1{font-size:32px}.mast p{font-size:15px}
+ .tabs{position:static;border-bottom:0}
+ .tabs .in{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:12px 4px;overflow:visible}
+ .tabs button{text-align:center;border:1px solid var(--linha);border-radius:12px;background:var(--surface);padding:12px 6px;font-size:15px;font-weight:600;line-height:1.2;white-space:normal;color:var(--tinta)}
+ .tabs button[aria-selected=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+ main .in{padding-block:16px 40px}
+ .nav{flex-wrap:wrap;overflow:visible;gap:8px}
+ .nav a{font-size:14.5px;padding:9px 14px}
+ .meals button{font-size:15px;padding:10px 14px}
+ .ruler{gap:8px}.ruler div{padding:10px 12px}.ruler .v{font-size:26px}
+ .sh h2{font-size:24px}
+ .card>header h3{font-size:23px}
+ .card .body{padding:6px 14px 14px}
+ .cplate{padding:14px}
+ .psec>h3{font-size:21px;padding:10px 14px}
+ .frames{grid-template-columns:1fr}
+ .frame li{font-size:16px}
+ .tools{flex-direction:column;align-items:stretch}
+ .tools input,.tools select{width:100%;font-size:16px;padding:11px 12px}
+ .count{margin-left:0}
+ .tools input,.tools select{flex:none}
+ .card .line{display:block;padding:7px 0;border-bottom:1px dotted var(--c)}
+ .card .line:last-child{border-bottom:0}
+ .card .line i{display:none}
+ .card .line b{display:block;font-weight:500}
+ .card .line small{display:block;font-size:13.5px}
+ /* tabela vira cartões */
+ .tw{border:0;background:none;overflow:visible}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{display:none}
+ tr{background:var(--surface);border:1px solid var(--linha);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+ td{border:0;padding:4px 0}
+ td.m{padding-bottom:6px}
+ td.mono{font-size:14px;color:var(--suave)}
+ td.mono::before{content:"Sempre: ";font-weight:600}
+}
+</style></head><body>
+<div class="mast"><div class="in"><h1>Plano alimentar</h1><p>Consulta rápida das refeições, substituições e combinações possíveis</p></div></div>
+<nav class="tabs" role="tablist"><div class="in">
+<button role="tab" aria-selected="true" data-t="pratos">Pratos montados</button>
+<button role="tab" aria-selected="false" data-t="montar">Montar refeição</button>
+<button role="tab" aria-selected="false" data-t="cardapio">Cardápio</button>
+<button role="tab" aria-selected="false" data-t="todas">Todas as combinações</button>
+</div></nav>
+<main><div class="in">
+<section id="pratos">
+ <div class="sh"><h2>Pratos montados</h2><p>Todas as opções já montadas, por refeição. Cada quadro é um prato possível.</p></div>
+ <div class="nav" id="pnav"></div>
+ <div id="pgrid"></div>
+</section>
+<section id="montar" hidden>
+ <div class="ruler" id="ruler"></div>
+ <div class="sh" style="margin-top:20px"><h2>Escolha a refeição</h2><p>Toque nas opções de cada item. O prato montado aparece no fim.</p></div>
+ <div class="meals" id="meals"></div>
+ <div class="grp" id="card" style="margin-top:16px"></div>
+ <div class="plate" id="plate" style="margin-top:16px"></div>
+</section>
+<section id="cardapio" hidden>
+ <div class="sh"><h2>Cardápio</h2><p>Todas as refeições de uma vez, uma cor para cada. Toque nas opções para trocar.</p></div>
+ <div class="nav" id="nav"></div>
+ <div class="menu" id="menu"></div>
+</section>
+<section id="todas" hidden>
+ <div class="sh"><h2>Todas as combinações</h2><p>Cada linha é uma forma válida de montar a refeição. Itens fixos aparecem em “Sempre”.</p></div>
+ <div class="tools"><select id="fm" aria-label="Refeição"></select><input id="q" type="search" placeholder="Buscar alimento (ex.: ovo, atum, tapioca)" aria-label="Buscar"><span class="count" id="cnt"></span></div>
+ <div class="tw"><table><thead><tr><th>Refeição</th><th>Combinação</th><th>Sempre</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</div></main>
+<footer><div class="in">Fonte: aplicativo da nutricionista, prints de 22/12/2026. Medidas e substituições como estão no plano; nada foi alterado.</div></footer>
+<script>
+const o=(n,q)=>({n,q}), F=(n,q)=>({fixo:1,opts:[o(n,q)],r:n});
+const MEALS=[
+{id:'cafe',nome:'Café da manhã',g:[
+ {r:'Pão',opts:[o('Pão de forma Artesano Pão na Chapa (Plusvita)','1 fatia · 33,5 g'),o('Cuscuz de milho cozido com sal','80 g'),o('Goma de tapioca','30 g'),o('Pão francês','½ unidade · 25 g')]},
+ {r:'Proteína',opts:[o('Peito de peru defumado','2 fatias médias · 40 g'),o('Ovo de galinha','1 unidade média · 50 g')]},
+ F('Queijo minas padrão zero lactose','20 g'),F('Café coado','320 ml')]},
+{id:'alm',nome:'Almoço',g:[
+ F('Purê de batata inglesa','3 colheres de sopa cheias · 105 g'),F('Feijão preto cozido','1 concha rasa · 80 g'),F('Peito de frango sem pele cozido/grelhado','1 filé médio · 100 g'),F('Salada crua','à vontade')]},
+{id:'iog',nome:'Lanche: iogurte + fruta',g:[
+ {r:'Iogurte',opts:[o('Iogurte colherável morango 15 g proteínas zero lactose (YoPRO)','1 copo · 160 g'),o('Iogurte Yuni','130 g')]},
+ {r:'Fruta',opts:[o('Uva','20 unidades médias · 160 g'),o('Banana','1 tamanho normal · 80 g'),o('Melão','4 fatias pequenas · 280 g'),o('Maçã','1 unidade média · 130 g')]},
+ F('Granola tradicional','1,5 colher de chá · 15 g')]},
+{id:'piz',nome:'Lanche 2: pão pizza',g:[
+ F('Pão de forma','1 fatia · 25 g'),
+ {r:'Recheio',opts:[o('Patê de atum coqueiro','3 colheres de chá · 30 g'),o('Queijo minas padrão zero lactose','15 g')]},
+ F('Tomate','2 fatias médias · 30 g'),F('Orégano','1 colher de café cheia · 4 g'),
+ {r:'Fruta',opts:[o('Banana','1 tamanho normal · 80 g'),o('Melão','4 fatias pequenas · 280 g'),o('Maçã','1 unidade média · 130 g'),o('Tangerina','1 unidade média · 135 g'),o('Manga','1 unidade média · 120 g')]}]},
+{id:'pan',nome:'Lanche 3: panqueca',g:[
+ {r:'Fruta',opts:[o('Banana','1 tamanho normal · 80 g'),o('Melão','4 fatias pequenas · 280 g'),o('Maçã','1 unidade média · 130 g'),o('Tangerina','1 unidade média · 135 g'),o('Manga','1 unidade média · 120 g')]},
+ F('Ovo de galinha','1 unidade · 50 g'),F('Farelo de aveia','2 colheres de sopa · 20 g'),F('Cacau','2 g')]},
+{id:'jan',nome:'Jantar: refeição',g:[
+ {r:'Base',opts:[o('Cuscuz de milho cozido (sem sal)','1 pedaço pequeno · 85 g'),o('Pão francês','½ unidade · 25 g'),o('Rap 10 FIT','1 unidade · 33 g'),o('Pão de forma Artesano Pão na Chapa (Plusvita)','1 fatia · 33,5 g')]},
+ {r:'Proteína',opts:[o('Frango desfiado','5 colheres de sopa cheias · 100 g'),o('Atum sólido em conserva em óleo','130 g')]},
+ {r:'Requeijão / queijo',opts:[o('Requeijão light','1 colher de sopa · 30 g'),o('Creme de ricota light','1 colher · 30 g'),o('Queijo minas padrão zero lactose','15 g')]}]},
+{id:'ham',nome:'Jantar 2: hambúrguer',g:[
+ F('Pão para hambúrguer (Bauducco)','1 unidade · 50 g'),
+ {r:'Carne',opts:[o('Patinho cru','130 g'),o('Frango desfiado','4,5 colheres de sopa cheias · 90 g')]},
+ {r:'Queijo',opts:[o('Queijo muçarela','1 fatia média · 20 g'),o('Queijo prato','1 fatia média · 15 g')]},
+ F('Salada','à vontade'),F('Ketchup Heinz','1 porção · 20 g')]}
+];
+const var_=m=>m.g.filter(x=>!x.fixo), fix_=m=>m.g.filter(x=>x.fixo);
+const combos=m=>var_(m).reduce((a,g)=>a.flatMap(c=>g.opts.map(x=>[...c,x])),[[]]);
+const nCom=m=>var_(m).reduce((a,g)=>a*g.opts.length,1);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const total=MEALS.reduce((a,m)=>a+nCom(m),0);
+const COL={cafe:['#B9800F','#FBF1DA'],alm:['#C65D3B','#FBEBE4'],iog:['#B8527A','#FAE6EE'],piz:['#D2452F','#FBE7E3'],pan:['#7A5AA6','#EFE8F7'],jan:['#2F7F8F','#E1F1F4'],ham:['#8A5A3C','#F3E8E0']};
+let cur=MEALS[0].id, sel={};
+$('ruler').innerHTML=`<div><span class="l">Refeições</span><span class="v">${MEALS.length}</span></div><div><span class="l">Combinações</span><span class="v">${total}</span></div>`;
+const pick=(m,i)=>var_(m)[i].opts[sel[m.id+i]||0];
+/* Aba "Montar refeição" (como estava) */
+function renderMeal(){
+ $('meals').innerHTML=MEALS.map(m=>`<button aria-pressed="${m.id===cur}" data-m="${m.id}">${e(m.nome)}<small>${nCom(m)}</small></button>`).join('');
+ const m=MEALS.find(x=>x.id===cur); let vi=-1;
+ $('card').innerHTML=`<header><h3>${e(m.nome)}</h3><span>${nCom(m)} combinaç${nCom(m)===1?'ão':'ões'}</span></header>`+m.g.map(g=>{
+  if(g.fixo)return `<div class="it fix">${e(g.opts[0].n)}<small>${e(g.opts[0].q)}</small></div>`;
+  vi++;const i=vi;
+  return `<div class="it"><div class="r">${e(g.r)}</div><div class="opts">${g.opts.map((x,k)=>`<button class="opt" aria-pressed="${(sel[m.id+i]||0)===k}" data-i="${i}" data-k="${k}">${e(x.n)}<small>${e(x.q)}</small></button>`).join('')}</div></div>`}).join('')+(m.aviso?`<div class="it"><span class="warn">${e(m.aviso)}</span></div>`:'');
+ let vj=-1;
+ $('plate').innerHTML=`<h3>Prato montado</h3><ul>`+m.g.map(g=>{if(g.fixo)return `<li>${e(g.opts[0].n)} · ${e(g.opts[0].q)}</li>`;vj++;const x=pick(m,vj);return `<li><b>${e(x.n)}</b> · ${e(x.q)}</li>`}).join('')+`</ul>`;
+}
+$('meals').onclick=ev=>{const b=ev.target.closest('button');if(b){cur=b.dataset.m;renderMeal()}};
+$('card').onclick=ev=>{const b=ev.target.closest('.opt');if(b){sel[cur+b.dataset.i]=+b.dataset.k;renderAll()}};
+/* Aba "Cardápio" (nova) */
+function renderMenu(){
+ $('nav').innerHTML=MEALS.map(m=>`<a href="#c-${m.id}" style="--c:${COL[m.id][0]}">${e(m.nome)}</a>`).join('');
+ $('menu').innerHTML=MEALS.map(m=>{const [c,t]=COL[m.id];let vi=-1;
+  const body=m.g.map(g=>{
+   if(g.fixo)return `<div class="line"><b>${e(g.opts[0].n)}</b><i></i><small>${e(g.opts[0].q)}</small></div>`;
+   vi++;const i=vi;
+   return `</div><div class="grp2"><div class="r">${e(g.r)}: escolha 1</div><div class="opts">${g.opts.map((x,k)=>`<button class="opt" aria-pressed="${(sel[m.id+i]||0)===k}" data-m="${m.id}" data-i="${i}" data-k="${k}">${e(x.n)}<small>${e(x.q)}</small></button>`).join('')}</div></div><div class="body0">`}).join('');
+  let vj=-1;
+  const plate=m.g.map(g=>{if(g.fixo)return `<li>${e(g.opts[0].n)} · ${e(g.opts[0].q)}</li>`;vj++;const x=pick(m,vj);return `<li><b>${e(x.n)}</b> · ${e(x.q)}</li>`}).join('');
+  return `<article class="card" id="c-${m.id}" style="--c:${c};--t:${t}"><header><h3>${e(m.nome)}</h3><span>${nCom(m)} combinaç${nCom(m)===1?'ão':'ões'}</span></header><div class="body"><div class="body0">${body}</div>${m.aviso?`<span class="warn">${e(m.aviso)}</span>`:''}</div><div class="cplate"><h3>Prato montado</h3><ul>${plate}</ul></div></article>`}).join('');
+}
+$('menu').onclick=ev=>{const b=ev.target.closest('.opt');if(b){sel[b.dataset.m+b.dataset.i]=+b.dataset.k;const y=scrollY;renderAll();scrollTo(0,y)}};
+function renderAll(){renderMeal();renderMenu()}
+$('fm').innerHTML='<option value="">Todas as refeições</option>'+MEALS.map(m=>`<option value="${m.id}">${e(m.nome)}</option>`).join('');
+const ROWS=MEALS.flatMap(m=>{const fx=fix_(m).map(g=>g.opts[0].n+' ('+g.opts[0].q+')').join('; ');return combos(m).map(c=>({id:m.id,m:m.nome,c:c.map(x=>x.n+' ('+x.q+')').join(' + '),f:fx}))});
+function renderTab(){const q=$('q').value.trim().toLowerCase(),f=$('fm').value;
+ const l=ROWS.filter(r=>(!f||r.id===f)&&(!q||(r.m+' '+r.c+' '+r.f).toLowerCase().includes(q)));
+ $('tb').innerHTML=l.map(r=>`<tr><td class="m"><span class="pill" style="--c:${COL[r.id][0]}">${e(r.m)}</span></td><td>${e(r.c)}</td><td class="mono">${e(r.f)||'—'}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:22px">Nenhuma combinação encontrada.</td></tr>';
+ $('cnt').textContent=`${l.length} de ${ROWS.length}`}
+$('q').oninput=renderTab;$('fm').onchange=renderTab;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['montar','cardapio','pratos','todas'].forEach(id=>$(id).hidden=id!==b.dataset.t)});
+
+function renderPratos(){
+ $('pnav').innerHTML=MEALS.map(m=>`<a href="#p-${m.id}" style="--c:${COL[m.id][0]}">${e(m.nome)}</a>`).join('');
+ $('pgrid').innerHTML=MEALS.map(m=>{const [c,t]=COL[m.id];
+  const frames=combos(m).map((cb,n)=>{let vi=-1;
+   const li=m.g.map(g=>{if(g.fixo)return `<li>${e(g.opts[0].n)}<small>${e(g.opts[0].q)}</small></li>`;vi++;const x=cb[vi];return `<li class="v"><b>${e(x.n)}</b><small>${e(x.q)}</small></li>`}).join('');
+   return `<div class="frame"><span class="n">Opção ${n+1}</span><ul>${li}</ul></div>`}).join('');
+  return `<div class="psec" id="p-${m.id}" style="--c:${c};--t:${t}"><h3>${e(m.nome)}<span>${nCom(m)} prato${nCom(m)===1?'':'s'}</span></h3><div class="frames">${frames}</div></div>`}).join('');
+}
+renderAll();renderTab();renderPratos();
+</script><script>
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+    let recarregou=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(recarregou||!sessionStorage.getItem("sw-ok"))return;recarregou=true;location.reload()});
+    sessionStorage.setItem("sw-ok","1");
+  });
+}
+</script>
+</body></html>
